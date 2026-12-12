@@ -309,6 +309,12 @@ class AnaPencere(QMainWindow):
         self.baslik.setFont(yazi)
         ust.addWidget(self.baslik)
 
+        self.beta_rozeti = QLabel("BETA")
+        self.beta_rozeti.setStyleSheet(
+            "background: #fff3e0; color: #b35c00; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: bold;"
+        )
+        ust.addWidget(self.beta_rozeti)
+
         self.donanim_rozeti = QLabel()
         self.donanim_rozeti.setStyleSheet(
             "background: #eaf2fb; color: #1b4f8a; border-radius: 6px; padding: 4px 10px; font-size: 12px;"
@@ -574,6 +580,7 @@ class AnaPencere(QMainWindow):
         self.gorsel_kaydet_btn.setText(self._t("kaydet"))
 
         self.beta_uyari_etiket.setText(self._t("beta_uyari"))
+        self.beta_rozeti.setToolTip(self._t("beta_rozet_ipucu"))
         self.aciklama_etiket.setText(self._t("aciklama_etiketi"))
         self.aciklama_girdi.setPlaceholderText(self._t("aciklama_yer_tutucu"))
         self.metin_uret_btn.setText(self._t("svg_uret"))

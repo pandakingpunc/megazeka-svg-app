@@ -1,4 +1,9 @@
-# Megazeka-SVG Masaüstü Uygulaması (v0.1.0)
+# Megazeka-SVG Masaüstü Uygulaması (v0.1.0-beta)
+
+> **Beta: model hedefe ulaşamadı.** Rengi ve konumu buluyor, biçimi her zaman tutturamıyor.
+>
+> - 50 test görselinde ön plan IoU 0,30; kalp ovale dönüşebiliyor, ok üçgen olabiliyor.
+> - Model projesine daha fazla kaynak ayırmıyoruz. Uygulamayı ve modeli olduğu gibi paylaşıyoruz; geliştirmek isteyen için kod ve hazır bir eğitim planı [`pandakingpunc/megazeka-svg`](https://github.com/pandakingpunc/megazeka-svg) deposunda.
 
 Görselleri (PNG, JPG, WebP) yerel bilgisayarınızda temiz `128×128` `<svg>` vektör koduna dönüştüren Windows masaüstü uygulamasıdır. Tüm çıkarım bilgisayarınızda yerel `llama.cpp` motoruyla çalışır; görselleriniz hiçbir sunucuya gönderilmez.
 
@@ -37,7 +42,7 @@ Yazıdan SVG sekmesi varsayılan olarak gizlidir. **Ayarlar → Beta özellikler
 ## Kurulum ve Çalıştırma
 
 ### Hazır Windows Paketi
-[Sürümler (Releases)](https://github.com/pandakingpunc/megazeka-svg-app/releases) sayfasından Windows paketini (`MegazekaSVG-0.1.0-win64.zip`) indirip açın ve `MegazekaSVG.exe` dosyasını çalıştırın. Modeller pakete dahil değildir; ilk açılışta otomatik indirilir.
+[Sürümler (Releases)](https://github.com/pandakingpunc/megazeka-svg-app/releases) sayfasından Windows paketini (`MegazekaSVG-0.1.0-beta-win64.zip`) indirip açın ve `MegazekaSVG.exe` dosyasını çalıştırın. Modeller pakete dahil değildir; ilk açılışta otomatik indirilir.
 
 > Exe imzasız olduğu için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
 
@@ -76,7 +81,7 @@ Bu uygulama [MIT Lisansı](LICENSE) altındadır — © 2026 Mustafa Karatüm ([
 
 ## English Summary
 
-**Megazeka-SVG Desktop App (v0.1.0)** is a local Windows desktop application (Python + PySide6 + `llama.cpp`) for converting images (PNG, JPG, WebP) into clean `128×128` `<path>`-only SVGs completely offline.
+**Megazeka-SVG Desktop App (v0.1.0-beta)** is a beta: the model gets colours and positions right but often misses the shape (foreground IoU 0.30 on 50 test images), and we are not developing it further. It is a local Windows desktop application (Python + PySide6 + `llama.cpp`) for converting images (PNG, JPG, WebP) into clean `128×128` `<path>`-only SVGs completely offline.
 
 - **Auto quantization selection:** Detects GPU VRAM (`nvidia-smi` / Windows DXGI, or system RAM fallback) and downloads the highest-quality quantization that fits (`Q8_0` for ≥12 GB, `Q5_K_M` for 8 GB, `Q4_K_M` for ≤6 GB / CPU) plus `mmproj` from [`pandakingpunc/megazeka-svg-GGUF`](https://huggingface.co/pandakingpunc/megazeka-svg-GGUF) with SHA-256 verification.
 - **Streaming + loop-breaker + SVG sanitizer:** Streams tokens from `llama-server`, detects and repairs repetition loops live, and strips scripts, `href`, and external links before previewing.
